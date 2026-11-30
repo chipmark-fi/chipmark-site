@@ -4,29 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Palaute – Chipmark</title>
-<!-- When the feedback form exists, uncomment and paste its link:
-<meta http-equiv="refresh" content="0; url=https://LINK-TO-FEEDBACK-FORM"> -->
+<meta http-equiv="refresh" content="0; url=https://forms.gle/KtEwF2rGdMBiL6ay5">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#141414;
 background-image:radial-gradient(circle at center, rgba(141,145,150,.20) 1.4px, transparent 1.6px);background-size:22px 22px;
 color:#F4F4F0;font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55}
-main{max-width:34rem;padding:2rem 1.5rem}
+main{max-width:40rem;padding:3.5rem 1.5rem 2.5rem;position:relative;width:100%;box-sizing:border-box}
 h1{font-size:2rem;line-height:1.1;margin:0 0 1rem}
+h2{font-size:1.5rem;line-height:1.15;margin:0 0 .75rem}
 p{margin:0 0 1rem;color:#d6d6cf}
 a{color:#F28A1E} a:hover{color:#F4F4F0}
 .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:.75rem 1.2rem;background:#F28A1E;color:#141414;margin:.25rem 0 1rem}
 .btn:hover{background:#F4F4F0;color:#141414}
 :focus-visible{outline:3px solid #F28A1E;outline-offset:3px;border-radius:4px}
-.en{color:#9a9a94;font-size:.95rem;border-top:2px solid #2a2a2a;padding-top:1rem;margin-top:1.5rem}
+.lang{position:absolute;right:1.5rem;top:1rem;display:flex;gap:.35rem;z-index:5}
+.lang button{font:inherit;font-size:.9rem;font-weight:700;color:#F4F4F0;background:transparent;border:2px solid #8d9196;border-radius:6px;padding:.2rem .55rem;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#F28A1E;border-color:#F28A1E;color:#141414}
+.code{display:inline-block;font-weight:700;font-size:1.6rem;letter-spacing:.06em;border:2px dashed #F28A1E;border-radius:8px;padding:.35rem .9rem;margin:.25rem 0 1rem;color:#F28A1E}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1.25rem 0}
+figure{margin:0} figure img{display:block;width:100%;height:auto;border-radius:8px}
+figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
+.premium{display:grid;grid-template-columns:110px 1fr;gap:1.25rem;align-items:start;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:1.25rem;margin:1.5rem 0}
+.premium img{width:100%;height:auto}
+@media (max-width:480px){.premium{grid-template-columns:84px 1fr}}
+[hidden]{display:none !important}
 </style>
 </head>
 <body><main>
+<div class="lang" role="group" aria-label="Kieli / Language"><button type="button" data-set-lang="fi" aria-pressed="true">FI</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+<div data-lang="fi">
 <h1>Anna palautetta</h1>
-<p>Kiitos, että testaat Chipmark-kirjanmerkkiä! Kerro, mikä kirjanmerkki sinulla on, käytätkö sitä ja mitä muuttaisit.</p>
-<a class="btn" href="mailto:hei@chipmark.fi?subject=Palaute">Lähetä palaute</a>
-<p>Voit myös ottaa kuvan täytetystä lomakkeesta ja lähettää sen osoitteeseen <a href="mailto:hei@chipmark.fi">hei@chipmark.fi</a>.</p>
-<p class="en">Got a bookmark? Email <a href="mailto:hei@chipmark.fi?subject=Feedback">hei@chipmark.fi</a> or send a photo of the filled-in form.</p>
+<p>Siirrytään kyselyyn… Jos mitään ei tapahdu, avaa kysely tästä:</p>
+<a class="btn" href="https://forms.gle/KtEwF2rGdMBiL6ay5">Avaa kysely</a>
+<p>Voit myös ottaa kuvan täytetystä paperilomakkeesta ja lähettää sen osoitteeseen <a href="mailto:hei@chipmark.fi?subject=Palaute">hei@chipmark.fi</a>.</p>
+</div>
+<div data-lang="en" hidden>
+<h1>Give feedback</h1>
+<p>Taking you to the feedback form… If nothing happens, open it here:</p>
+<a class="btn" href="https://forms.gle/KtEwF2rGdMBiL6ay5">Open the form</a>
+<p>You can also take a photo of the filled-in paper form and send it to <a href="mailto:hei@chipmark.fi?subject=Feedback">hei@chipmark.fi</a>.</p>
+</div>
 <p><a href="../">chipmark.fi</a></p>
-</main></body></html>
+</main>
+<script>
+(function(){
+  function setLang(l){
+    document.querySelectorAll('[data-lang]').forEach(function(n){ n.hidden = n.getAttribute('data-lang') !== l; });
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+    try{ localStorage.setItem('lang', l); }catch(e){}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); }); });
+  var saved=null; try{ saved=localStorage.getItem('lang'); }catch(e){}
+  setLang(saved==='en' || (!saved && !/^fi|^sv/.test(navigator.language||'')) ? 'en' : 'fi');
+})();
+</script>
+</body></html>

@@ -37,7 +37,7 @@ section > h2::before{
 h1,h2,h3{font-weight:700; letter-spacing:-.01em; line-height:1.1; margin:0}
 h2{position:relative; font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:1rem}
 p{margin:0 0 1rem; max-width:38rem}
-.lang{position:absolute; right:1.25rem; top:1.25rem; display:flex; gap:.35rem}
+.lang{position:absolute; right:1.25rem; top:1.25rem; display:flex; gap:.35rem; z-index:5}
 .lang button{
   font:inherit; font-size:.9rem; font-weight:700; color:var(--silk); background:transparent;
   border:2px solid var(--solder); border-radius:6px; padding:.2rem .55rem; cursor:pointer;
@@ -175,6 +175,7 @@ footer ul{list-style:none; padding:0; margin:0 0 .75rem; display:flex; flex-wrap
   nodes.forEach(function(n){ n.setAttribute('data-fi', n.textContent); });
   function setLang(l){
     nodes.forEach(function(n){ n.textContent = n.getAttribute(l === 'en' ? 'data-en' : 'data-fi'); });
+    document.querySelectorAll('[data-lang]').forEach(function(n){ n.hidden = n.getAttribute('data-lang') !== l; });
     document.documentElement.lang = l;
     document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
     try{ localStorage.setItem('lang', l); }catch(e){}

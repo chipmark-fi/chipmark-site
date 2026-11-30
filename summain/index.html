@@ -4,45 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Summain – tarina – Chipmark</title>
+
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#141414;
 background-image:radial-gradient(circle at center, rgba(141,145,150,.20) 1.4px, transparent 1.6px);background-size:22px 22px;
 color:#F4F4F0;font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55}
-main{max-width:40rem;padding:2.5rem 1.5rem}
+main{max-width:40rem;padding:3.5rem 1.5rem 2.5rem;position:relative;width:100%;box-sizing:border-box}
 h1{font-size:2rem;line-height:1.1;margin:0 0 1rem}
+h2{font-size:1.5rem;line-height:1.15;margin:0 0 .75rem}
 p{margin:0 0 1rem;color:#d6d6cf}
 a{color:#F28A1E} a:hover{color:#F4F4F0}
 .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:.75rem 1.2rem;background:#F28A1E;color:#141414;margin:.25rem 0 1rem}
 .btn:hover{background:#F4F4F0;color:#141414}
 :focus-visible{outline:3px solid #F28A1E;outline-offset:3px;border-radius:4px}
-.en{color:#9a9a94;font-size:.95rem;border-top:2px solid #2a2a2a;padding-top:1rem;margin-top:1.5rem}
+.lang{position:absolute;right:1.5rem;top:1rem;display:flex;gap:.35rem;z-index:5}
+.lang button{font:inherit;font-size:.9rem;font-weight:700;color:#F4F4F0;background:transparent;border:2px solid #8d9196;border-radius:6px;padding:.2rem .55rem;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#F28A1E;border-color:#F28A1E;color:#141414}
+.code{display:inline-block;font-weight:700;font-size:1.6rem;letter-spacing:.06em;border:2px dashed #F28A1E;border-radius:8px;padding:.35rem .9rem;margin:.25rem 0 1rem;color:#F28A1E}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1.25rem 0}
 figure{margin:0} figure img{display:block;width:100%;height:auto;border-radius:8px}
 figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
 .premium{display:grid;grid-template-columns:110px 1fr;gap:1.25rem;align-items:start;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:1.25rem;margin:1.5rem 0}
 .premium img{width:100%;height:auto}
-h2{font-size:1.5rem;line-height:1.15;margin:0 0 .75rem}
 @media (max-width:480px){.premium{grid-template-columns:84px 1fr}}
+[hidden]{display:none !important}
 </style>
 </head>
 <body><main>
+<div class="lang" role="group" aria-label="Kieli / Language"><button type="button" data-set-lang="fi" aria-pressed="true">FI</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+<div data-lang="fi">
 <h1>Summain: oikea kytkentä kirjanmerkkinä</h1>
 <p>Tämä kirjanmerkki on piirretty oikeasta kytkennästä. Nikita juotti isänsä kanssa täyssummaimen, joka laskee yhteen kolme bittiä: A, B ja muistinumeron C. Siinä on yhdeksän NAND-porttia, jotka on rakennettu transistoreista, diodeista ja vastuksista.</p>
-<div class="photos">
-  <figure><img src="../img/levy-1.jpg" alt="Reikälevy, jolle on juotettu transistorit, diodit ja vastukset ennen johtoja" width="720" height="960" loading="lazy"><figcaption>Komponentit paikoillaan, johdot puuttuvat vielä.</figcaption></figure>
-  <figure><img src="../img/levy-2.jpg" alt="Sama reikälevy sinisillä johdoilla kytkettynä" width="720" height="960" loading="lazy"><figcaption>Valmis summain: siniset johdot yhdistävät portit.</figcaption></figure>
 </div>
+<div data-lang="en" hidden>
+<h1>Full adder: a real circuit as a bookmark</h1>
+<p>This bookmark is drawn from a real circuit. Nikita and his dad soldered a full adder that adds three bits: A, B and the carry C. It has nine NAND gates built from transistors, diodes and resistors.</p>
+</div>
+<div class="photos">
+  <figure><img src="../img/levy-1.jpg" alt="Reikälevy, jolle on juotettu transistorit, diodit ja vastukset ennen johtoja / Perfboard with transistors, diodes and resistors before the wires" width="720" height="960" loading="lazy"><figcaption><span data-lang="fi">Komponentit paikoillaan, johdot puuttuvat vielä.</span><span data-lang="en" hidden>Components in place, wires still missing.</span></figcaption></figure>
+  <figure><img src="../img/levy-2.jpg" alt="Sama reikälevy sinisillä johdoilla kytkettynä / The same board wired with blue wires" width="720" height="960" loading="lazy"><figcaption><span data-lang="fi">Valmis summain: siniset johdot yhdistävät portit.</span><span data-lang="en" hidden>The finished adder: blue wires connect the gates.</span></figcaption></figure>
+</div>
+<div data-lang="fi">
 <p>Kirjanmerkissä on sama kytkentä piirrettynä: yhdeksän valkoista NAND-porttia ja niiden väliset johdot.</p>
+</div>
+<div data-lang="en" hidden>
+<p>The bookmark shows the same circuit: nine white NAND gates and the wires between them.</p>
+</div>
 <div class="premium">
-  <img src="../img/summain-premium.png" alt="Summain Premium -kirjanmerkki: kuparinväriset johdot, harmaat juotospisteet ja valkoiset portit">
+  <img src="../img/summain-premium.png" alt="Summain Premium -kirjanmerkki / Full adder Premium bookmark">
   <div>
+<div data-lang="fi">
     <h2>Summain Premium</h2>
     <p>Neljä väriä: kuparinväriset johdot, harmaat juotospisteet ja valkoiset portit mustalla pohjalla. Toimitetaan 3D-tulostetussa kotelossa, jossa on mukana tämä tarina kuvineen.</p>
     <a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20%E2%80%93%20Summain%20Premium">Tilaa Summain Premium</a>
+</div>
+<div data-lang="en" hidden>
+    <h2>Full adder Premium</h2>
+    <p>Four colours: copper wires, grey solder pads and white gates on a black base. It comes in a 3D-printed case with this story and its photos.</p>
+    <a class="btn" href="mailto:hei@chipmark.fi?subject=Order%20%E2%80%93%20Full%20adder%20Premium">Order the Premium edition</a>
+</div>
   </div>
 </div>
-<p class="en">This bookmark is drawn from a real circuit. Nikita and his dad soldered a full adder that adds three bits: A, B and the carry C. It has nine NAND gates built from transistors, diodes and resistors, and the bookmark shows the same circuit. The Premium edition is printed in four colours, with copper wires and grey solder pads, and comes in a 3D-printed case with this story.</p>
 <p><a href="../">chipmark.fi</a></p>
-</main></body></html>
+</main>
+<script>
+(function(){
+  function setLang(l){
+    document.querySelectorAll('[data-lang]').forEach(function(n){ n.hidden = n.getAttribute('data-lang') !== l; });
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+    try{ localStorage.setItem('lang', l); }catch(e){}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); }); });
+  var saved=null; try{ saved=localStorage.getItem('lang'); }catch(e){}
+  setLang(saved==='en' || (!saved && !/^fi|^sv/.test(navigator.language||'')) ? 'en' : 'fi');
+})();
+</script>
+</body></html>

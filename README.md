@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | chipmark.fi | главная страница | — |
 | chipmark.fi/ig | перенаправляет на instagram.com/chipmark.fi | — |
-| chipmark.fi/palaute | отзыв по почте | вставить ссылку на Google-форму так же, в `palaute/index.html` |
+| chipmark.fi/palaute | перенаправляет в Google-форму отзыва | — |
 | chipmark.fi/tilaus | заказ по почте | при желании ссылку на форму заказа, в `tilaus/index.html` |
 | chipmark.fi/summain | история сумматора с фото платы и Premium-версия | — |
 | chipmark.fi/k | заказ по почте, промокод KORTTI | А/Б-тест: сюда ведёт 3D-визитка (одна для всех) |

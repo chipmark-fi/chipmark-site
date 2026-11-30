@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chipmark – 3D-tulostetut kirjanmerkit</title>
+<meta name="description" content="3D-tulostettuja kirjanmerkkejä lukijoille, jotka rakastavat elektroniikkaa. Suunnittelija ja tekijä: Nikita, 10.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --board:#141414; --board-2:#1c1c1c; --copper:#F28A1E; --silk:#F4F4F0;
+  --solder:#8d9196; --muted:#b9b9b2;
+  --font:"Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{
+  margin:0; color:var(--silk); font-family:var(--font); font-size:1.0625rem; line-height:1.55;
+  background-color:var(--board);
+  background-image:radial-gradient(circle at center, rgba(141,145,150,.20) 1.4px, transparent 1.6px);
+  background-size:22px 22px;
+}
+a{color:var(--copper)}
+a:hover{color:var(--silk)}
+:focus-visible{outline:3px solid var(--copper); outline-offset:3px; border-radius:4px}
+.wrap{max-width:68rem; margin:0 auto; padding:0 1.25rem 0 3.25rem; position:relative}
+/* one copper trace runs down the page and touches each section with a via */
+.wrap::before{content:""; position:absolute; left:1.35rem; top:0; bottom:0; width:3px; background:var(--copper); border-radius:2px}
+section{position:relative; padding:3.5rem 0 1rem}
+section > h2::before{
+  content:""; position:absolute; left:-2.45rem; top:.42em; width:14px; height:14px; border-radius:50%;
+  background:var(--board); border:3px solid var(--silk);
+}
+h1,h2,h3{font-weight:700; letter-spacing:-.01em; line-height:1.1; margin:0}
+h2{position:relative; font-size:clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom:1rem}
+p{margin:0 0 1rem; max-width:38rem}
+.lang{position:absolute; right:1.25rem; top:1.25rem; display:flex; gap:.35rem}
+.lang button{
+  font:inherit; font-size:.9rem; font-weight:700; color:var(--silk); background:transparent;
+  border:2px solid var(--solder); border-radius:6px; padding:.2rem .55rem; cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:var(--copper); border-color:var(--copper); color:var(--board)}
+/* hero */
+.hero{padding:4.5rem 0 2.5rem}
+.brand{display:flex; align-items:center; gap:1rem; margin-bottom:2.5rem}
+.brand svg{width:64px; height:64px; flex:none}
+.word{font-size:2rem; font-weight:700; line-height:.95}
+.word span{display:block}
+.word span + span{color:var(--copper)}
+.hero h1{font-size:clamp(2.6rem, 7vw, 5rem); max-width:14ch; margin-bottom:1.25rem}
+.hero p{font-size:1.2rem; color:var(--muted)}
+.actions{display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem}
+.btn{
+  display:inline-block; text-decoration:none; font-weight:700; border-radius:8px; padding:.75rem 1.2rem;
+  border:2px solid var(--copper); color:var(--board); background:var(--copper);
+}
+.btn:hover{background:var(--silk); border-color:var(--silk); color:var(--board)}
+.btn.ghost{background:transparent; color:var(--silk); border-color:var(--solder)}
+.btn.ghost:hover{border-color:var(--silk)}
+/* collection: bookmarks stand in a row like parts in a tray */
+.tray{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:1.25rem; margin-top:1.5rem}
+.item{margin:0}
+.item img{display:block; width:100%; max-width:150px; height:auto; margin:0 auto .75rem}
+.item h3{font-size:1.05rem; margin-bottom:.2rem}
+.item p{font-size:.92rem; color:var(--muted); margin:0}
+.spec{margin-top:1.75rem; color:var(--muted); font-size:.95rem}
+@media (max-width: 980px){ .tray{grid-template-columns:repeat(3, minmax(0,1fr)); row-gap:2rem} }
+@media (max-width: 520px){
+  .wrap{padding-left:2.6rem}
+  .wrap::before{left:1rem}
+  section > h2::before{left:-2.05rem}
+  .tray{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .lang{top:.9rem}
+}
+.photo{margin:1.25rem 0 0; max-width:36rem}
+.photo img{display:block; width:100%; height:auto; border-radius:10px}
+.photo figcaption{font-size:.92rem; color:var(--muted); margin-top:.5rem}
+.panel{background:var(--board-2); border:2px solid #2a2a2a; border-radius:10px; padding:1.5rem; max-width:40rem}
+footer{padding:3rem 0 2.5rem; color:var(--muted); font-size:.95rem}
+footer ul{list-style:none; padding:0; margin:0 0 .75rem; display:flex; flex-wrap:wrap; gap:1.25rem}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang" role="group" aria-label="Kieli / Language">
+    <button type="button" data-set-lang="fi" aria-pressed="true">FI</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <header class="hero">
+    <div class="brand">
+      <svg viewBox="0 0 160 160" role="img" aria-label="Chipmark">
+        <g stroke="#F4F4F0" stroke-width="10" stroke-linecap="round">
+          <line x1="18" y1="48" x2="34" y2="48"/><line x1="18" y1="80" x2="34" y2="80"/><line x1="18" y1="112" x2="34" y2="112"/>
+          <line x1="126" y1="48" x2="142" y2="48"/><line x1="126" y1="80" x2="142" y2="80"/><line x1="126" y1="112" x2="142" y2="112"/>
+        </g>
+        <rect x="40" y="22" width="80" height="112" rx="8" fill="#F4F4F0"/>
+        <path d="M66 22 a14 14 0 0 0 28 0z" fill="#F28A1E"/>
+        <path d="M62 72 H78 L92 86 V100" fill="none" stroke="#F28A1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="62" cy="72" r="8" fill="#F28A1E"/><circle cx="92" cy="102" r="9" fill="#F28A1E"/>
+        <path d="M84 126 V156 L94 146 L104 156 V126z" fill="#F28A1E"/>
+      </svg>
+      <div class="word" aria-hidden="true"><span>CHIP</span><span>MARK</span></div>
+    </div>
+    <h1 data-en="Bookmarks with a circuit.">Kirjanmerkit, joissa on virtapiiri.</h1>
+    <p data-en="3D-printed bookmarks for readers who love electronics. Designed and made by Nikita, 10.">3D-tulostettuja kirjanmerkkejä lukijoille, jotka rakastavat elektroniikkaa. Suunnittelija ja tekijä: Nikita, 10.</p>
+    <div class="actions">
+      <a class="btn" href="#kokoelma" data-en="See the collection">Katso kokoelma</a>
+      <a class="btn ghost" href="tilaus/" data-en="Place an order">Tee tilaus</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="kokoelma" aria-labelledby="h-kokoelma">
+      <h2 id="h-kokoelma" data-en="The collection">Kokoelma</h2>
+      <p data-en="Six designs about circuits, robots and reading. Each one is printed in three colours, layer by layer.">Kuusi mallia virtapiireistä, roboteista ja lukemisesta. Jokainen tulostetaan kolmella värillä kerros kerrokselta.</p>
+      <div class="tray">
+        <figure class="item"><img src="img/piirilevy.png" alt="Piirilevy-kirjanmerkki: mikropiiri ja oranssit johtimet" loading="lazy" width="150" height="500"><h3 data-en="Circuit board">Piirilevy</h3><p data-en="A chip and its copper traces.">Mikropiiri ja kuparijohtimet.</p></figure>
+        <figure class="item"><img src="img/kaavio.png" alt="Kytkentäkaavio-kirjanmerkki: paristo, vastukset, LED ja lamppu" loading="lazy" width="150" height="500"><h3 data-en="Schematic">Kytkentäkaavio</h3><p data-en="Battery, resistors, an LED and a lamp.">Paristo, vastukset, LED ja lamppu.</p></figure>
+        <figure class="item"><img src="img/tahtialus.png" alt="Tähtialus-kirjanmerkki: valkoinen alus ja oranssit moottorit" loading="lazy" width="150" height="500"><h3 data-en="Starship">Tähtialus</h3><p data-en="Our own ship with our own engines.">Oma alus omilla moottoreilla.</p></figure>
+        <figure class="item"><img src="img/robotti.png" alt="Lukeva robotti -kirjanmerkki: robotti pitelee kirjaa" loading="lazy" width="150" height="500"><h3 data-en="Reading robot">Lukeva robotti</h3><p data-en="A robot holding an open book.">Robotti, joka lukee kirjaa.</p></figure>
+        <figure class="item"><img src="img/puu.png" alt="Tiedon puu -kirjanmerkki: puu kasvaa kirjasta johtimina" loading="lazy" width="150" height="500"><h3 data-en="Tree of knowledge">Tiedon puu</h3><p data-en="A tree growing out of a book as circuit traces.">Puu kasvaa kirjasta piirilevyn johtimina.</p></figure>
+        <figure class="item"><img src="img/summain.png" alt="Summain-kirjanmerkki: yhdeksän NAND-porttia reikälevyllä" loading="lazy" width="150" height="500"><h3 data-en="Full adder">Summain</h3><p data-en="A working full adder built from nine NAND gates.">Toimiva täyssummain yhdeksästä NAND-portista.</p><p><a href="summain/" data-en="Read the story">Lue tarina</a></p></figure>
+      </div>
+      <p class="spec" data-en="45 × 150 mm, plant-based PLA plastic, black, orange and white. Keep away from heat and direct sunlight.">45 × 150 mm, kasviperäistä PLA-muovia, musta, oranssi ja valkoinen. Älä jätä kuumaan tai suoraan auringonvaloon.</p>
+    </section>
+
+    <section id="materiaali" aria-labelledby="h-materiaali">
+      <h2 id="h-materiaali" data-en="Material">Materiaali</h2>
+      <p data-en="The bookmarks are printed in PLA, a plastic made from plant-based raw materials such as corn starch. We use the manufacturer’s official filament, bought from an EU store.">Kirjanmerkit tulostetaan PLA-muovista, joka valmistetaan kasviperäisistä raaka-aineista, kuten maissitärkkelyksestä. Käytämme valmistajan virallista muovia, jonka ostamme EU:n verkkokaupasta.</p>
+      <p data-en="We buy filament as refills, without a new spool, and reuse the same spools again and again.">Ostamme muovin täyttöpakkauksina ilman uutta kelaa ja käytämme samoja keloja yhä uudelleen.</p>
+      <p data-en="We print in small batches, so nothing piles up in storage. A bookmark is made to last for years, not for one book.">Tulostamme pienissä erissä, joten varastoon ei kerry turhia tuotteita. Kirjanmerkki on tehty kestämään vuosia, ei vain yhden kirjan ajan.</p>
+      <p data-en="PLA starts to soften at about 57 °C, so don’t leave the bookmark in a hot car or on a sunny windowsill.">PLA alkaa pehmetä noin 57 °C:ssa, joten älä jätä kirjanmerkkiä kuumaan autoon tai aurinkoiselle ikkunalaudalle.</p>
+    </section>
+
+    <section id="tekija" aria-labelledby="h-tekija">
+      <h2 id="h-tekija" data-en="The maker">Tekijä</h2>
+      <p data-en="Nikita is 10. He solders, builds robots and reads a lot. Chipmark is his first business: he designs the bookmarks, picks the colours and prints them himself on a 3D printer.">Nikita on 10-vuotias. Hän juottaa, rakentaa robotteja ja lukee paljon. Chipmark on hänen ensimmäinen yrityksensä: hän suunnittelee kirjanmerkit, valitsee värit ja tulostaa ne itse 3D-tulostimella.</p>
+      <p data-en="Nikita designs the bookmarks together with AI. He comes up with the idea, describes exactly what he wants and picks the best version. The AI draws the 3D model, and Nikita checks it, spots mistakes and prints it. That’s how many designers work today.">Nikita suunnittelee kirjanmerkit yhdessä tekoälyn kanssa. Hän keksii idean, kertoo tarkasti, mitä haluaa, ja valitsee parhaan version. Tekoäly piirtää 3D-mallin, ja Nikita tarkistaa sen, etsii virheet ja tulostaa. Näin moni suunnittelija työskentelee nykyään.</p>
+      <p data-en="The Full adder bookmark is drawn from a real circuit he soldered on a perfboard with his dad.">Summain-kirjanmerkki on piirretty oikeasta kytkennästä, jonka hän juotti reikälevylle isänsä kanssa.</p>
+      <p data-en="Right now they are building a 4-bit processor from NAND logic chips. Maybe it will be a bookmark one day too.">Nyt he rakentavat yhdessä 4-bittistä prosessoria NAND-logiikkapiireistä. Ehkä siitäkin tulee joskus kirjanmerkki.</p>
+      <figure class="photo"><img src="img/prosessori.jpg" alt="Reikälevy, jolla on kaksitoista NAND-piiriä, siniset ja punaiset johdot, DIP-kytkin ja vihreät LEDit" width="960" height="611" loading="lazy"><figcaption data-en="The processor board in progress: twelve NAND chips, a DIP switch and LEDs.">Prosessorin levy työn alla: kaksitoista NAND-piiriä, DIP-kytkin ja LEDit.</figcaption></figure>
+    </section>
+
+    <section id="tilaa" aria-labelledby="h-tilaa">
+      <h2 id="h-tilaa" data-en="Order">Tilaa</h2>
+      <div class="panel">
+        <p data-en="Tell us which bookmark you want and how many. We reply by email and agree on payment and delivery.">Kerro, minkä kirjanmerkin haluat ja montako. Vastaamme sähköpostilla ja sovimme maksusta ja toimituksesta.</p>
+        <a class="btn" href="tilaus/" data-en="Place an order">Tee tilaus</a>
+      </div>
+    </section>
+
+    <section id="palaute" aria-labelledby="h-palaute">
+      <h2 id="h-palaute" data-en="Feedback">Palaute</h2>
+      <p data-en="Got a Chipmark bookmark? Tell us what you think, it helps Nikita make the next one better.">Saitko Chipmark-kirjanmerkin? Kerro mielipiteesi, se auttaa Nikitaa tekemään seuraavasta paremman.</p>
+      <a class="btn ghost" href="palaute/" data-en="Give feedback">Anna palautetta</a>
+    </section>
+  </main>
+
+  <footer>
+    <ul>
+      <li><a href="mailto:hei@chipmark.fi">hei@chipmark.fi</a></li>
+      <li><a href="https://www.instagram.com/chipmark.fi/">Instagram @chipmark.fi</a></li>
+    </ul>
+    <p data-en="Designed and made in Finland.">Suunniteltu ja valmistettu Suomessa.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function(n){ n.setAttribute('data-fi', n.textContent); });
+  function setLang(l){
+    nodes.forEach(function(n){ n.textContent = n.getAttribute(l === 'en' ? 'data-en' : 'data-fi'); });
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+    try{ localStorage.setItem('lang', l); }catch(e){}
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang')); }); });
+  var saved = null; try{ saved = localStorage.getItem('lang'); }catch(e){}
+  if(saved === 'en' || (!saved && !/^fi|^sv/.test(navigator.language || ''))) setLang('en');
+})();
+</script>
+</body>
+</html>

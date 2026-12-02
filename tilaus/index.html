@@ -29,6 +29,7 @@ figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
 .premium{display:grid;grid-template-columns:110px 1fr;gap:1.25rem;align-items:start;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:1.25rem;margin:1.5rem 0}
 .premium img{width:100%;height:auto}
 @media (max-width:480px){.premium{grid-template-columns:84px 1fr}}
+.pick{margin:.25rem 0 1rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.5rem 0 1.25rem}.grid a{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-decoration:none;color:#F4F4F0;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:.7rem .35rem .6rem;font-size:.85rem;line-height:1.2;text-align:center;min-height:44px}.grid a:hover{border-color:#F28A1E;color:#F4F4F0}.grid img{display:block;height:140px;width:auto;max-width:100%}.grid .go{font-size:.75rem;color:#F28A1E;font-weight:700}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -36,15 +37,30 @@ figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
 <div class="lang" role="group" aria-label="Kieli / Language"><button type="button" data-set-lang="fi" aria-pressed="true">FI</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
 <div data-lang="fi">
 <h1>Tee tilaus</h1>
-<p>Kirjoita meille, minkä kirjanmerkin haluat ja montako. Vastaamme sähköpostilla ja sovimme maksusta ja toimituksesta.</p>
-<a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20%2F%20Order&body=Kirjanmerkki%20%2F%20Bookmark%3A%20%0AM%C3%A4%C3%A4r%C3%A4%20%2F%20How%20many%3A%20%0ANimi%20%2F%20Name%3A%20">Kirjoita tilaus</a>
-<p>Tai kirjoita suoraan osoitteeseen <a href="mailto:hei@chipmark.fi">hei@chipmark.fi</a>.</p>
+<p>Kuusi mallia, jokainen tulostettu kolmella värillä kerros kerrokselta.</p>
 </div>
 <div data-lang="en" hidden>
 <h1>Place an order</h1>
-<p>Tell us which bookmark you want and how many. We reply by email and agree on payment and delivery.</p>
-<a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20%2F%20Order&body=Kirjanmerkki%20%2F%20Bookmark%3A%20%0AM%C3%A4%C3%A4r%C3%A4%20%2F%20How%20many%3A%20%0ANimi%20%2F%20Name%3A%20">Write your order</a>
-<p>Or write directly to <a href="mailto:hei@chipmark.fi">hei@chipmark.fi</a>.</p>
+<p>Six designs, each printed in three colours, layer by layer.</p>
+</div>
+<p class="pick"><span data-lang="fi">Valitse malli: napauta kirjanmerkkiä, niin tilaus avautuu sähköpostiin valmiiksi täytettynä.</span><span data-lang="en" hidden>Pick a design: tap a bookmark and your order opens in email, already filled in.</span></p>
+<div class="grid">
+<a href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20Piirilevy%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20"><img src="../img/piirilevy.png" alt="" width="45" height="150" loading="lazy"><span><span data-lang="fi">Piirilevy</span><span data-lang="en" hidden>Circuit board</span></span><span class="go"><span data-lang="fi">Tilaa</span><span data-lang="en" hidden>Order</span></span></a>
+<a href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20Kytkent%C3%A4kaavio%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20"><img src="../img/kaavio.png" alt="" width="45" height="150" loading="lazy"><span><span data-lang="fi">Kytkentäkaavio</span><span data-lang="en" hidden>Schematic</span></span><span class="go"><span data-lang="fi">Tilaa</span><span data-lang="en" hidden>Order</span></span></a>
+<a href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20T%C3%A4htialus%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20"><img src="../img/tahtialus.png" alt="" width="45" height="150" loading="lazy"><span><span data-lang="fi">Tähtialus</span><span data-lang="en" hidden>Starship</span></span><span class="go"><span data-lang="fi">Tilaa</span><span data-lang="en" hidden>Order</span></span></a>
+<a href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20Lukeva%20robotti%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20"><img src="../img/robotti.png" alt="" width="45" height="150" loading="lazy"><span><span data-lang="fi">Lukeva robotti</span><span data-lang="en" hidden>Reading robot</span></span><span class="go"><span data-lang="fi">Tilaa</span><span data-lang="en" hidden>Order</span></span></a>
+<a href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20Tiedon%20puu%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20"><img src="../img/puu.png" alt="" width="45" height="150" loading="lazy"><span><span data-lang="fi">Tiedon puu</span><span data-lang="en" hidden>Tree of knowledge</span></span><span class="go"><span data-lang="fi">Tilaa</span><span data-lang="en" hidden>Order</span></span></a>
+<a href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20Summain%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20"><img src="../img/summain.png" alt="" width="45" height="150" loading="lazy"><span><span data-lang="fi">Summain</span><span data-lang="en" hidden>Full adder</span></span><span class="go"><span data-lang="fi">Tilaa</span><span data-lang="en" hidden>Order</span></span></a>
+</div>
+<div data-lang="fi">
+<p>Haluatko useamman tai eri malleja? Kirjoita kaikki samaan viestiin.</p>
+<a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20">Kirjoita tilaus</a>
+<p>Vastaamme sähköpostilla ja sovimme maksusta ja toimituksesta.</p>
+</div>
+<div data-lang="en" hidden>
+<p>Want several, or different designs? Put them all in one message.</p>
+<a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20">Write your order</a>
+<p>We reply by email and agree on payment and delivery.</p>
 </div>
 <p><a href="../">chipmark.fi</a></p>
 </main>

@@ -29,7 +29,7 @@ figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
 .premium{display:grid;grid-template-columns:110px 1fr;gap:1.25rem;align-items:start;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:1.25rem;margin:1.5rem 0}
 .premium img{width:100%;height:auto}
 @media (max-width:480px){.premium{grid-template-columns:84px 1fr}}
-.pick{margin:.25rem 0 1rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.5rem 0 1.25rem}.grid a{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-decoration:none;color:#F4F4F0;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:.7rem .35rem .6rem;font-size:.85rem;line-height:1.2;text-align:center;min-height:44px}.grid a:hover{border-color:#F28A1E;color:#F4F4F0}.grid img{display:block;height:140px;width:auto;max-width:100%}.grid .go{font-size:.75rem;color:#F28A1E;font-weight:700}
+.pick{margin:.25rem 0 1rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.5rem 0 1.25rem}.grid a{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-decoration:none;color:#F4F4F0;background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:.7rem .35rem .6rem;font-size:.85rem;line-height:1.2;text-align:center;min-height:44px}.grid a:hover{border-color:#F28A1E;color:#F4F4F0}.grid img{display:block;height:140px;width:auto;max-width:100%}.grid .go{font-size:.75rem;color:#F28A1E;font-weight:700}.mailbox{background:#1c1c1c;border:2px solid #2a2a2a;border-radius:10px;padding:.9rem 1rem;margin:.25rem 0 1.25rem}.mailbox p{margin:0 0 .5rem}.mailbox .addr{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.mailbox strong{font-size:1.25rem;letter-spacing:.01em;color:#F4F4F0;user-select:all;-webkit-user-select:all}.copy{font:inherit;font-size:.9rem;font-weight:700;color:#F4F4F0;background:transparent;border:2px solid #8d9196;border-radius:6px;padding:.3rem .7rem;cursor:pointer;min-height:36px}.copy:hover{border-color:#F28A1E}
 [hidden]{display:none !important}
 </style>
 </head>
@@ -56,12 +56,21 @@ figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
 <div data-lang="fi">
 <p>Haluatko useamman tai eri malleja? Kirjoita kaikki samaan viestiin.</p>
 <a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order%20%E2%80%93%20KORTTI&body=Koodi%20/%20Code%3A%20KORTTI%0AKirjanmerkki%20/%20Bookmark%3A%20%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20">Kirjoita tilaus</a>
-<p>Vastaamme sähköpostilla ja sovimme maksusta ja toimituksesta.</p>
-<p>Seuraa myös Instagramissa: <a href="https://www.instagram.com/chipmark.fi/">@chipmark.fi</a></p>
 </div>
 <div data-lang="en" hidden>
 <p>Want several, or different designs? Put them all in one message.</p>
 <a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order%20%E2%80%93%20KORTTI&body=Koodi%20/%20Code%3A%20KORTTI%0AKirjanmerkki%20/%20Bookmark%3A%20%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20">Write your order</a>
+</div>
+<div class="mailbox">
+<p><span data-lang="fi">Eikö sähköposti auennut? Kirjoita suoraan osoitteeseen:</span><span data-lang="en" hidden>Email app didn't open? Write to us directly:</span></p>
+<div class="addr"><strong>hei@chipmark.fi</strong><button type="button" class="copy" data-copy="hei@chipmark.fi"><span data-lang="fi" data-done="Kopioitu ✓">Kopioi</span><span data-lang="en" hidden data-done="Copied ✓">Copy</span></button></div>
+<p style="margin:.5rem 0 0"><span data-lang="fi">Kerro viestissä mallin nimi, määrä ja nimesi sekä koodi <b>KORTTI</b>.</span><span data-lang="en" hidden>Include the design, how many and your name, plus the code <b>KORTTI</b>.</span></p>
+</div>
+<div data-lang="fi">
+<p>Vastaamme sähköpostilla ja sovimme maksusta ja toimituksesta.</p>
+<p>Seuraa myös Instagramissa: <a href="https://www.instagram.com/chipmark.fi/">@chipmark.fi</a></p>
+</div>
+<div data-lang="en" hidden>
 <p>We reply by email and agree on payment and delivery.</p>
 <p>Follow us on Instagram: <a href="https://www.instagram.com/chipmark.fi/">@chipmark.fi</a></p>
 </div>
@@ -79,6 +88,14 @@ figcaption{font-size:.9rem;color:#b9b9b2;margin-top:.4rem}
   var saved=null; try{ saved=localStorage.getItem('lang'); }catch(e){}
   setLang(saved==='en' || (!saved && !/^fi|^sv/.test(navigator.language||'')) ? 'en' : 'fi');
 })();
+</script>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t=b.getAttribute('data-copy'), done=function(){ b.classList.add('ok'); b.querySelectorAll('[data-done]').forEach(function(n){ n.textContent=n.getAttribute('data-done'); }); };
+    if(navigator.clipboard){ navigator.clipboard.writeText(t).then(done, function(){}); }
+  });
+});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c1cc0b43e22b45029397e0393a6a43d1"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

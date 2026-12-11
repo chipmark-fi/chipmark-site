@@ -65,6 +65,14 @@ p{margin:0 0 1rem; max-width:38rem}
 .item{margin:0}
 .item img{display:block; width:100%; max-width:150px; height:auto; margin:0 auto .75rem}
 .item h3{font-size:1.05rem; margin-bottom:.2rem}
+.fan{position:relative;max-width:150px;aspect-ratio:150/500;margin:0 auto .75rem;cursor:pointer;outline:none}
+.item .fan img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;transition:transform .35s ease}
+.fan .b{transform:translateX(-9%) rotate(-6deg) scale(.92)}
+.fan .f{transform:translateX(9%) rotate(5deg) scale(.92)}
+.fan:hover .b,.fan:focus .b{transform:translateX(-30%) rotate(-2deg) scale(.88)}
+.fan:hover .f,.fan:focus .f{transform:translateX(30%) rotate(2deg) scale(.88)}
+.fan:focus-visible{outline:2px solid #F28A1E;outline-offset:6px;border-radius:8px}
+@media (max-width:600px){.fan:hover .b,.fan:focus .b{transform:translateX(-19%) rotate(-2deg) scale(.8)}.fan:hover .f,.fan:focus .f{transform:translateX(19%) rotate(2deg) scale(.8)}}
 .item p{font-size:.92rem; color:var(--muted); margin:0}
 .pricetags{font-size:1.25rem;font-weight:700;margin:1.25rem 0 .25rem}.pricetags .deal{color:var(--copper)}.pricetags .sep{margin:0 .6rem;color:var(--solder);font-weight:400}
 .spec{margin-top:1.75rem; color:var(--muted); font-size:.95rem}
@@ -119,12 +127,12 @@ footer ul{list-style:none; padding:0; margin:0 0 .75rem; display:flex; flex-wrap
   <main>
     <section id="kokoelma" aria-labelledby="h-kokoelma">
       <h2 id="h-kokoelma" data-en="The collection">Kokoelma</h2>
-      <p data-en="Six designs about circuits, robots and reading. Each one is printed in three colours, layer by layer.">Kuusi mallia virtapiireistä, roboteista ja lukemisesta. Jokainen tulostetaan kolmella värillä kerros kerrokselta.</p>
+      <p data-en="Six designs about circuits, robots and reading, plus a Christmas robot for the holidays. Each one is printed in colour, layer by layer.">Kuusi mallia virtapiireistä, roboteista ja lukemisesta – ja jouluksi robotti tonttulakissa. Jokainen tulostetaan värikerroksina kerros kerrokselta.</p>
       <div class="tray">
         <figure class="item"><img src="img/piirilevy.png" alt="Piirilevy-kirjanmerkki: mikropiiri ja oranssit johtimet" loading="lazy" width="150" height="500"><h3 data-en="Circuit board">Piirilevy</h3><p data-en="A chip and its copper traces.">Mikropiiri ja kuparijohtimet.</p></figure>
         <figure class="item"><img src="img/kaavio.png" alt="Kytkentäkaavio-kirjanmerkki: paristo, vastukset, LED ja lamppu" loading="lazy" width="150" height="500"><h3 data-en="Schematic">Kytkentäkaavio</h3><p data-en="Battery, resistors, an LED and a lamp.">Paristo, vastukset, LED ja lamppu.</p></figure>
         <figure class="item"><img src="img/tahtialus.png" alt="Tähtialus-kirjanmerkki: valkoinen alus ja oranssit moottorit" loading="lazy" width="150" height="500"><h3 data-en="Starship">Tähtialus</h3><p data-en="Our own ship with our own engines.">Oma alus omilla moottoreilla.</p></figure>
-        <figure class="item"><img src="img/robotti.png" alt="Lukeva robotti -kirjanmerkki: robotti pitelee kirjaa" loading="lazy" width="150" height="500"><h3 data-en="Reading robot">Lukeva robotti</h3><p data-en="A robot holding an open book.">Robotti, joka lukee kirjaa.</p></figure>
+        <figure class="item"><div class="fan" tabindex="0" aria-label="Lukeva robotti ja joulurobotti"><img class="b" src="img/robotti.png" alt="Lukeva robotti -kirjanmerkki: robotti pitelee kirjaa" loading="lazy" width="150" height="500"><img class="f" src="img/joulurobotti.png" alt="Joulurobotti-kirjanmerkki: sama robotti punaisessa tonttulakissa" loading="lazy" width="150" height="500"></div><h3 data-en="Reading robot · Christmas robot 🎄">Lukeva robotti · joulurobotti 🎄</h3><p data-en="A robot holding an open book, also in a red Santa hat (Christmas series, order by 18 Dec). Tell us which one you want.">Robotti, joka lukee kirjaa, myös punaisessa tonttulakissa (joulusarja, tilaa 18.12. mennessä). Kerro tilauksessa, kumman haluat.</p></figure>
         <figure class="item"><img src="img/puu.png" alt="Tiedon puu -kirjanmerkki: puu kasvaa kirjasta johtimina" loading="lazy" width="150" height="500"><h3 data-en="Tree of knowledge">Tiedon puu</h3><p data-en="A tree growing out of a book as circuit traces.">Puu kasvaa kirjasta piirilevyn johtimina.</p></figure>
         <figure class="item"><img src="img/summain.png" alt="Summain-kirjanmerkki: yhdeksän NAND-porttia reikälevyllä" loading="lazy" width="150" height="500"><h3 data-en="Full adder">Summain</h3><p data-en="A working full adder built from nine NAND gates.">Toimiva täyssummain yhdeksästä NAND-portista.</p><p><a href="summain/" data-en="The story + numbered Premium edition, 10 €">Tarina + numeroitu Premium, 10 €</a></p></figure>
       </div>

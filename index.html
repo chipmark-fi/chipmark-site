@@ -65,14 +65,6 @@ p{margin:0 0 1rem; max-width:38rem}
 .item{margin:0}
 .item img{display:block; width:100%; max-width:150px; height:auto; margin:0 auto .75rem}
 .item h3{font-size:1.05rem; margin-bottom:.2rem}
-.fan{position:relative;max-width:150px;aspect-ratio:150/500;margin:0 auto .75rem;cursor:pointer;outline:none}
-.item .fan img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;transition:transform .35s ease}
-.fan .b{transform:translateX(-9%) rotate(-6deg) scale(.92)}
-.fan .f{transform:translateX(9%) rotate(5deg) scale(.92)}
-.fan:hover .b,.fan:focus .b{transform:translateX(-30%) rotate(-2deg) scale(.88)}
-.fan:hover .f,.fan:focus .f{transform:translateX(30%) rotate(2deg) scale(.88)}
-.fan:focus-visible{outline:2px solid #F28A1E;outline-offset:6px;border-radius:8px}
-@media (max-width:600px){.fan:hover .b,.fan:focus .b{transform:translateX(-19%) rotate(-2deg) scale(.8)}.fan:hover .f,.fan:focus .f{transform:translateX(19%) rotate(2deg) scale(.8)}}
 .item p{font-size:.92rem; color:var(--muted); margin:0}
 .pricetags{font-size:1.25rem;font-weight:700;margin:1.25rem 0 .25rem}.pricetags .deal{color:var(--copper)}.pricetags .sep{margin:0 .6rem;color:var(--solder);font-weight:400}
 .spec{margin-top:1.75rem; color:var(--muted); font-size:.95rem}
@@ -125,14 +117,47 @@ footer ul{list-style:none; padding:0; margin:0 0 .75rem; display:flex; flex-wrap
   </header>
 
   <main>
+    <section id="joulu" aria-labelledby="h-joulu">
+      <style>
+      #joulu .xcard{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:2rem; align-items:center;
+        background:var(--board-2); border:2px solid var(--copper); border-radius:16px; padding:2rem 2.25rem; overflow:hidden; position:relative}
+      #joulu .xpic{position:relative; display:flex; justify-content:center; align-items:center; min-height:380px}
+      #joulu .xpic img{height:380px; width:auto; transform:rotate(-5deg); filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)); position:relative; z-index:1}
+      #joulu .xf{position:absolute; width:54px; height:54px; opacity:.9}
+      #joulu .xf.a{left:4%; top:6%} #joulu .xf.b{right:6%; top:38%; width:40px; height:40px} #joulu .xf.c{left:12%; bottom:4%; width:34px; height:34px}
+      #joulu .xk{color:#E2363E; font-weight:700; margin:0 0 .4rem}
+      #joulu h2{margin-bottom:.9rem}
+      #joulu .xprice{font-size:1.35rem; font-weight:700; margin:.25rem 0 .35rem}
+      #joulu .xprice .deal{color:var(--copper)} #joulu .xprice .sep{color:var(--solder); margin:0 .45rem}
+      #joulu .xdl{color:var(--muted)} #joulu .xdl b{color:var(--silk)}
+      #joulu .xmail{font-size:.9rem; color:var(--muted); margin-top:1rem}
+      @media (max-width:700px){ #joulu .xcard{grid-template-columns:minmax(0,1fr); padding:1.5rem 1.25rem; gap:1rem}
+        #joulu .xpic{min-height:300px} #joulu .xpic img{height:300px} }
+      </style>
+      <div class="xcard">
+        <div class="xpic"><svg class="xf a" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F28A1E" stroke-width="2" stroke-linecap="round"><path d="M20 16V6M20 11l-4.2-3.5M16.5 18l-8.6-5M12.2 15.5l-5.1 1.9M16.5 22l-8.6 5M12.2 24.5l-.9 5.4M20 24v10M20 29l4.2 3.5M23.5 22l8.6 5M27.8 24.5l5.1-1.9M23.5 18l8.6-5M27.8 15.5l.9-5.4"/></g><g fill="#141414" stroke="#F4F4F0" stroke-width="1.6"><circle cx="20" cy="6" r="2.1"/><circle cx="7.9" cy="13" r="2.1"/><circle cx="7.9" cy="27" r="2.1"/><circle cx="20" cy="34" r="2.1"/><circle cx="32.1" cy="27" r="2.1"/><circle cx="32.1" cy="13" r="2.1"/></g><circle cx="20" cy="20" r="3.4" fill="#F4F4F0"/></svg><svg class="xf b" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F28A1E" stroke-width="2" stroke-linecap="round"><path d="M20 16V6M20 11l-4.2-3.5M16.5 18l-8.6-5M12.2 15.5l-5.1 1.9M16.5 22l-8.6 5M12.2 24.5l-.9 5.4M20 24v10M20 29l4.2 3.5M23.5 22l8.6 5M27.8 24.5l5.1-1.9M23.5 18l8.6-5M27.8 15.5l.9-5.4"/></g><g fill="#141414" stroke="#F4F4F0" stroke-width="1.6"><circle cx="20" cy="6" r="2.1"/><circle cx="7.9" cy="13" r="2.1"/><circle cx="7.9" cy="27" r="2.1"/><circle cx="20" cy="34" r="2.1"/><circle cx="32.1" cy="27" r="2.1"/><circle cx="32.1" cy="13" r="2.1"/></g><circle cx="20" cy="20" r="3.4" fill="#F4F4F0"/></svg><svg class="xf c" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F28A1E" stroke-width="2" stroke-linecap="round"><path d="M20 16V6M20 11l-4.2-3.5M16.5 18l-8.6-5M12.2 15.5l-5.1 1.9M16.5 22l-8.6 5M12.2 24.5l-.9 5.4M20 24v10M20 29l4.2 3.5M23.5 22l8.6 5M27.8 24.5l5.1-1.9M23.5 18l8.6-5M27.8 15.5l.9-5.4"/></g><g fill="#141414" stroke="#F4F4F0" stroke-width="1.6"><circle cx="20" cy="6" r="2.1"/><circle cx="7.9" cy="13" r="2.1"/><circle cx="7.9" cy="27" r="2.1"/><circle cx="20" cy="34" r="2.1"/><circle cx="32.1" cy="27" r="2.1"/><circle cx="32.1" cy="13" r="2.1"/></g><circle cx="20" cy="20" r="3.4" fill="#F4F4F0"/></svg>
+          <img src="img/joulurobotti.png" alt="Joulurobotti-kirjanmerkki: lukeva robotti punaisessa tonttulakissa" width="114" height="364"></div>
+        <div class="xtxt">
+          <p class="xk" data-en="Christmas series 2026 🎄">Joulusarja 2026 🎄</p>
+          <h2 id="h-joulu" data-en="The reading robot got a Santa hat">Lukeva robotti sai tonttulakin</h2>
+          <p data-en="Our reading robot dressed up for Christmas. Printed in four colours: black, orange, white and Santa red.">Lukeva robottimme pukeutui joulua varten. Tulostettu neljällä värillä: musta, oranssi, valkoinen ja joulunpunainen.</p>
+          <p class="xprice"><span data-lang="fi">6 €<span class="sep">·</span><span class="deal">3 kpl 15 €</span></span><span data-lang="en" hidden>6 €<span class="sep">·</span><span class="deal">3 for 15 €</span></span></p>
+          <p class="xdl"><span data-lang="fi">Mukana kolmen tarjouksessa muiden mallien kanssa. Tilaa viimeistään <b>pe 18.12.</b>, niin ehtii jouluksi.</span><span data-lang="en" hidden>Mix it with any designs in the 3‑for‑15 offer. Order by <b>Fri 18 Dec</b> to have it before Christmas.</span></p>
+          <div class="actions"><a class="btn" href="mailto:hei@chipmark.fi?subject=Tilaus%20/%20Order&body=Kirjanmerkki%20/%20Bookmark%3A%20Joulurobotti%0AM%C3%A4%C3%A4r%C3%A4%20/%20How%20many%3A%201%0ANimi%20/%20Name%3A%20" data-en="Order the Christmas robot">Tilaa joulurobotti</a><a class="btn ghost" href="tilaus/" data-en="All designs">Kaikki mallit</a></div>
+          <p class="xmail"><span data-lang="fi">Sähköposti ei auennut? Kirjoita: <strong>hei@chipmark.fi</strong></span><span data-lang="en" hidden>Email didn't open? Write to: <strong>hei@chipmark.fi</strong></span></p>
+        </div>
+      </div>
+      <script>try{if(Date.now()>=Date.parse('2026-12-19T00:00:00+02:00'))document.getElementById('joulu').hidden=true}catch(e){}</script>
+    </section>
+
     <section id="kokoelma" aria-labelledby="h-kokoelma">
       <h2 id="h-kokoelma" data-en="The collection">Kokoelma</h2>
-      <p data-en="Six designs about circuits, robots and reading, plus a Christmas robot for the holidays. Each one is printed in colour, layer by layer.">Kuusi mallia virtapiireistä, roboteista ja lukemisesta – ja jouluksi robotti tonttulakissa. Jokainen tulostetaan värikerroksina kerros kerrokselta.</p>
+      <p data-en="Six designs about circuits, robots and reading. Each one is printed in three colours, layer by layer.">Kuusi mallia virtapiireistä, roboteista ja lukemisesta. Jokainen tulostetaan kolmella värillä kerros kerrokselta.</p>
       <div class="tray">
         <figure class="item"><img src="img/piirilevy.png" alt="Piirilevy-kirjanmerkki: mikropiiri ja oranssit johtimet" loading="lazy" width="150" height="500"><h3 data-en="Circuit board">Piirilevy</h3><p data-en="A chip and its copper traces.">Mikropiiri ja kuparijohtimet.</p></figure>
         <figure class="item"><img src="img/kaavio.png" alt="Kytkentäkaavio-kirjanmerkki: paristo, vastukset, LED ja lamppu" loading="lazy" width="150" height="500"><h3 data-en="Schematic">Kytkentäkaavio</h3><p data-en="Battery, resistors, an LED and a lamp.">Paristo, vastukset, LED ja lamppu.</p></figure>
         <figure class="item"><img src="img/tahtialus.png" alt="Tähtialus-kirjanmerkki: valkoinen alus ja oranssit moottorit" loading="lazy" width="150" height="500"><h3 data-en="Starship">Tähtialus</h3><p data-en="Our own ship with our own engines.">Oma alus omilla moottoreilla.</p></figure>
-        <figure class="item"><div class="fan" tabindex="0" aria-label="Lukeva robotti ja joulurobotti"><img class="b" src="img/robotti.png" alt="Lukeva robotti -kirjanmerkki: robotti pitelee kirjaa" loading="lazy" width="150" height="500"><img class="f" src="img/joulurobotti.png" alt="Joulurobotti-kirjanmerkki: sama robotti punaisessa tonttulakissa" loading="lazy" width="150" height="500"></div><h3 data-en="Reading robot · Christmas robot 🎄">Lukeva robotti · joulurobotti 🎄</h3><p data-en="A robot holding an open book, also in a red Santa hat (Christmas series, order by 18 Dec). Tell us which one you want.">Robotti, joka lukee kirjaa, myös punaisessa tonttulakissa (joulusarja, tilaa 18.12. mennessä). Kerro tilauksessa, kumman haluat.</p></figure>
+        <figure class="item"><img src="img/robotti.png" alt="Lukeva robotti -kirjanmerkki: robotti pitelee kirjaa" loading="lazy" width="150" height="500"><h3 data-en="Reading robot">Lukeva robotti</h3><p data-en="A robot holding an open book.">Robotti, joka lukee kirjaa.</p></figure>
         <figure class="item"><img src="img/puu.png" alt="Tiedon puu -kirjanmerkki: puu kasvaa kirjasta johtimina" loading="lazy" width="150" height="500"><h3 data-en="Tree of knowledge">Tiedon puu</h3><p data-en="A tree growing out of a book as circuit traces.">Puu kasvaa kirjasta piirilevyn johtimina.</p></figure>
         <figure class="item"><img src="img/summain.png" alt="Summain-kirjanmerkki: yhdeksän NAND-porttia reikälevyllä" loading="lazy" width="150" height="500"><h3 data-en="Full adder">Summain</h3><p data-en="A working full adder built from nine NAND gates.">Toimiva täyssummain yhdeksästä NAND-portista.</p><p><a href="summain/" data-en="The story + numbered Premium edition, 10 €">Tarina + numeroitu Premium, 10 €</a></p></figure>
       </div>
